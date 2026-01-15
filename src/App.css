@@ -1,0 +1,182 @@
+:root {
+  --primary-color: #1f78d1;
+  --humans-color: rgb(15, 135, 19);
+  --machines-color: #fd7e14;
+  --trucks-color: #17a2b8;
+  --sidebar-expanded: 240px;
+  --sidebar-collapsed: 72px;
+}
+
+body { background: black; }
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--sidebar-expanded);
+  background: var(--humans-color);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: width 0.25s ease;
+  padding: 10px 6px;
+}
+
+.app-sidebar.collapsed {
+  width: var(--sidebar-collapsed);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.hamburg {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Links */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+
+.app-sidebar.collapsed .label {
+  display: none;
+}
+
+.app-sidebar.collapsed .sidebar-link {
+  justify-content: center;
+}
+
+/* Footer */
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.profile-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+/* Content alignment */
+.app-content {
+  margin-left: var(--sidebar-expanded);
+  transition: margin-left 0.25s ease;
+}
+.content-collapsed {
+  margin-left: var(--sidebar-collapsed);
+}
+
+/* Stats cards */
+.stats-card {
+  border-radius: 12px;
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stats-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+.stats-human { background: var(--humans-color); }
+.stats-machine { background: var(--machines-color); }
+.stats-truck { background: var(--trucks-color); }
+
+/* Category cards */
+.card-humans, .card-machines, .card-trucks {
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-humans:hover, .card-machines:hover, .card-trucks:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-link.active {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+
+
+
+
+
+.app-footer {
+  background-color: #161616;
+  color: #fff;
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 40px;
+  line-height: 16px;
+}
+
+.footer-expanded {
+  width: calc(100% - 240px); 
+  margin-left: 240px;
+}
+
+.footer-collapsed {
+  width: calc(100% - 80px); 
+  margin-left: 80px;
+}
